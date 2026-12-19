@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const title = "占部 駿祐 | Shunsuke Urabe — Personal Website";
-const description = "福岡でWebアプリケーション開発を学ぶ、2028年卒業予定の占部駿祐の個人ホームページ。開発への思い、趣味、サークルやインターンシップでの活動などを紹介しています。";
-
 export const metadata: Metadata = {
-  title, description,
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: "/" },
   formatDetection: { email: false },
-  openGraph: { title, description, type: "website", locale: "ja_JP", siteName: "Shunsuke Urabe" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title: siteTitle, description: siteDescription, url: siteUrl, type: "website", locale: "ja_JP", siteName: "Shunsuke Urabe" },
+  twitter: { card: "summary_large_image", title: siteTitle, description: siteDescription },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

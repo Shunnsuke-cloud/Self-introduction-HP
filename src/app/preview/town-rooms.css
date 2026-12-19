@@ -1,0 +1,163 @@
+.pv-town-dialog {
+  width: min(930px, 100% - 28px);
+  max-height: min(88dvh, 920px);
+  overscroll-behavior: contain;
+  background: var(--room-paper, var(--paper));
+  color: var(--room-ink, var(--ink));
+  scrollbar-color: var(--room-accent, #6b7d66) var(--room-paper, var(--paper));
+}
+.pv-town-dialog:not([data-room]) { width: min(540px, 100% - 28px); }
+.pv-town-return {
+  position: sticky; inset: auto; top: 8px; z-index: 4; margin: 8px 8px 0 auto;
+  width: max-content; min-height: 42px; display: flex; gap: 5px; align-items: center; padding: 7px 10px;
+  font-size: 12px; font-weight: 750;
+}
+.pv-room { padding: 0 clamp(14px, 3.4vw, 38px) clamp(18px, 3.4vw, 38px); }
+.pv-room-heading { padding: 4px 0 15px; border-bottom: 1px solid var(--room-rule, #b9b1a2); margin-bottom: clamp(13px, 2.5vw, 25px); }
+.pv-room-heading h3 { font-family: var(--room-font, var(--serif)); font-size: clamp(31px, 5.5vw, 57px); letter-spacing: -.06em; line-height: 1.2; }
+.pv-room h4 { font-size: clamp(16px, 2.5vw, 22px); font-weight: 750; line-height: 1.4; margin: 0 0 8px; }
+.pv-room p { font-size: 14px; line-height: 1.8; }
+.pv-room p + p { margin-top: 7px; }
+.pv-room .pv-stamp-award { color: var(--room-accent, var(--rust)); font-size: 12px; margin-top: 6px; }
+.pv-room-intro { margin-bottom: 14px; }
+.pv-room-certificate { margin-top: 17px; color: var(--room-accent, var(--rust)); }
+.pv-exhibit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 12px; }
+.pv-exhibit-actions button, .pv-uniform-switch {
+  min-height: 40px; padding: 6px 10px; border: 1px solid var(--room-rule, #a69f8c);
+  font-size: 13px; line-height: 1.4; text-align: left;
+}
+.pv-exhibit-actions button:hover, .pv-exhibit-actions button[aria-pressed="true"], .pv-uniform-switch:hover {
+  color: var(--room-selected-text, #fff5db); background: var(--room-selected, #344b38); border-color: var(--room-selected, #344b38);
+}
+.pv-exhibit-link { display: inline-flex; align-items: center; gap: 6px; margin: 10px 12px 0 0; padding: 3px 0; border-bottom: 1px solid currentColor; font-weight: 700; font-size: 12px; }
+.pv-exhibit-link:hover { color: var(--room-accent, var(--rust)); }
+.pv-exhibit-photo { min-width: 0; }
+.pv-exhibit-photo > div { position: relative; height: clamp(170px, 33dvh, 350px); background: var(--photo-mat, #342d2420); }
+.pv-exhibit-photo[data-tall="true"] > div { height: clamp(205px, 38dvh, 410px); }
+.pv-exhibit-photo img { object-fit: contain; }
+.pv-exhibit-photo figcaption { font-size: 11px; padding: 5px 0; border-bottom: 1px solid var(--room-rule, #b9b1a2); }
+.pv-home-room, .pv-stands, .pv-shrine-room, .pv-garage-bays, .pv-lab-room, .pv-school-room, .pv-arcade-room { display: grid; gap: clamp(13px, 2.7vw, 26px); }
+
+.pv-town-dialog[data-room="home"] { --room-paper: #f3e6cd; --room-rule: #ad9170; --room-accent: #843c2c; }
+.pv-home-room { grid-template-columns: minmax(148px, .75fr) minmax(0, 2fr); }
+.pv-home-furniture { padding: 12px; align-self: start; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #ccb18b; border: 1px solid #a38361; box-shadow: inset 0 0 0 4px #ddc19a; }
+.pv-home-furniture button { display: grid; justify-items: center; align-content: center; gap: 6px; padding: 7px 3px; min-height: 74px; background: #e6cfaa; border: 1px solid #9d7a54; font-size: 12px; line-height: 1.35; }
+.pv-home-furniture button:is(:hover, [aria-pressed="true"]) { color: #fff5dd; background: #6e4835; }
+.pv-home-exhibit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .8fr); gap: 15px; align-items: center; }
+.pv-home-exhibit > div:only-child { grid-column: 1 / -1; }
+.pv-home-exhibit .pv-exhibit-photo > div { background: #dfc9a6; border: 5px solid #ad845d; }
+
+.pv-town-dialog[data-room="stadium"] { --room-paper: #172d22; --room-ink: #fcf1d4; --room-rule: #819076; --room-accent: #ffe099; --room-selected: #e8c576; --room-selected-text: #182d23; --photo-mat: #0d2017; }
+.pv-town-dialog[data-room="stadium"] .pv-room-heading { background: radial-gradient(circle, #e5d7a424 .55px, transparent .9px) 0 0 / 4px 4px; }
+.pv-stadium-lights { display: flex; justify-content: space-between; margin: 0 0 15px; border-bottom: 1px solid #687b69; padding-bottom: 7px; }
+.pv-stadium-lights span { width: 72px; height: 9px; background: repeating-linear-gradient(90deg, #fff0b9 0 8px, #52604c 8px 12px); box-shadow: 0 0 14px #e6b75c65; animation: pv-lights-up .45s ease-out both; }
+.pv-stadium-lights span + span { animation-delay: .11s; }
+@keyframes pv-lights-up { from { opacity: .25; box-shadow: none; } }
+.pv-stands { grid-template-columns: minmax(0, 1.6fr) minmax(180px, 1fr); }
+.pv-stadium-side { display: grid; align-content: start; justify-items: start; gap: 9px; }
+.pv-ticket { display: flex; align-items: center; gap: 9px; padding: 11px 12px; width: 100%; background: #eacb86; color: #263328; text-align: left; border-right: 5px dotted #172d22; font-size: 11px; }
+.pv-ticket strong { display: block; font-size: 15px; }
+#pv-ticket-story, #pv-uniform-case { width: 100%; padding: 9px 0; border-bottom: 1px solid var(--room-rule); }
+.pv-jersey-story { padding-top: 11px; }
+.pv-jersey-story h4 { color: var(--room-accent); }
+.pv-uniform-switch { width: 100%; }
+
+.pv-town-dialog[data-room="shrine"] { --room-paper: #f0e7d2; --room-ink: #382d25; --room-rule: #a99779; --room-accent: #8f392b; --room-selected: #8b3a30; }
+.pv-shrine-room { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.pv-shrine-story { padding: 12px; border-top: 4px solid #9a4731; background: #ebddbd; }
+.pv-shrine-story > div { margin-top: 15px; }
+.pv-lantern { display: grid; gap: 5px; justify-items: center; width: fit-content; color: #793827; font-size: 13px; font-weight: 750; }
+.pv-lantern > span {
+  display: grid; place-content: center; width: 51px; height: 63px; border-block: 5px solid #52352a; border-radius: 34% / 20%;
+  background: repeating-linear-gradient(0deg, #a9513f 0 5px, #bc6550 5px 7px); color: #ffedc9; font-family: var(--serif); font-size: 19px; writing-mode: vertical-rl;
+  transition: background .2s, box-shadow .2s;
+}
+.pv-shrine-room[data-lit="true"] .pv-lantern > span { background: repeating-linear-gradient(0deg, #f6b565 0 5px, #ffd993 5px 7px); color: #703527; box-shadow: 0 0 17px #f39c476c; }
+.pv-festival-note { color: #87372b; border-top: 1px dashed #ac7e64; padding-top: 9px; font-weight: 650; }
+.pv-shrine-display { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 9px; align-content: start; }
+.pv-shrine-label { writing-mode: vertical-rl; font-family: var(--serif); padding: 5px 0; color: #863928; border-right: 1px solid #a99779; }
+.pv-shrine-display .pv-exhibit-actions { grid-column: 2; }
+
+.pv-town-dialog[data-room="garage"] { --room-paper: #242729; --room-ink: #f7ead8; --room-rule: #858886; --room-accent: #ffc5ad; --room-font: var(--mono); }
+.pv-garage-bays { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pv-garage-bay { min-width: 0; border: 1px solid #7d807e; background: #1b1d1e; }
+.pv-garage-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 9px 9px 8px; border-top: 3px solid #a84439; }
+.pv-room .pv-garage-label h4 { margin: 0; font-family: var(--mono); font-size: clamp(14px, 2.2vw, 22px); }
+.pv-garage-label > span { font: 700 11px/1.3 var(--mono); color: #ffc5ad; white-space: nowrap; }
+.pv-garage-bay-view { width: 100%; display: block; position: relative; overflow: hidden; padding-bottom: 36px; background: #111414; }
+.pv-garage-door { position: absolute; inset: 0; width: 100%; }
+.pv-garage-door:focus-visible { outline-color: #ffc5ad; outline-offset: -3px; }
+.pv-vehicle-image { display: block; position: relative; aspect-ratio: 1.55; }
+.pv-vehicle-image img { object-fit: contain; }
+.pv-shutter { position: absolute; inset: 0 0 36px; display: grid; place-items: center; background: repeating-linear-gradient(0deg, #232627 0 2px, #4d5250 2px 6px, #3a3d3c 6px 11px, #676a63 11px 12px); border-inline: 5px solid #555c57; transition: transform .46s cubic-bezier(.27, .68, .42, 1); }
+.pv-shutter > span { display: inline-block; padding: 4px 12px; border: 1px solid #9e9f8d; background: #252b28; color: #f7e6c9; font-size: 13px; }
+[data-open="true"] > .pv-garage-bay-view .pv-shutter { transform: translateY(-101%); }
+.pv-shutter-foot { position: absolute; inset: auto 0 0; min-height: 36px; display: grid; place-items: center; color: #f7e6c9; background: #333737; border-block: 1px solid #5d5e57; font-size: 12px; }
+.pv-vehicle-caption { padding: 8px 10px 10px; }
+.pv-vehicle-caption small { display: block; margin-top: 4px; font-size: 11px; overflow-wrap: anywhere; }
+.pv-vehicle-caption p { margin-block: 3px 9px; }
+.pv-vehicle-caption a { color: #ffc5ad; text-decoration: underline; }
+
+.pv-town-dialog[data-room="lab"] { --room-paper: #263a36; --room-ink: #f4f0dc; --room-rule: #899a89; --room-accent: #bce4b0; --room-selected: #cce2bd; --room-selected-text: #263a36; --photo-mat: #152624; }
+.pv-lab-room { grid-template-columns: minmax(0, 1.7fr) minmax(180px, 1fr); }
+.pv-lab-monitor { align-self: start; padding: 11px; background: #172622; border: 2px solid #758674; box-shadow: inset 0 0 0 3px #233a30; }
+.pv-lab-screen { display: grid; align-content: center; min-height: 210px; background: #101c19; border: 2px solid #4f6559; padding: 10px; }
+.pv-lab-screen[data-powered="true"] { animation: pv-power-screen .28s ease-out both; }
+.pv-lab-screen[data-powered="false"] > p { color: #b3bbac; text-align: center; }
+.pv-lab-screen h4 { font-family: var(--mono); color: #d0e9b7; }
+.pv-lab-sheet { padding-left: 13px; border-left: 1px solid var(--room-rule); }
+.pv-lab-sheet .pv-project-stack { color: var(--room-accent); font: 700 12px/1.65 var(--mono); }
+.pv-device-power { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--room-rule); padding: 8px 12px; margin-top: 9px; min-height: 42px; font-size: 13px; font-weight: 750; }
+.pv-device-power[aria-pressed="true"] { color: var(--room-accent); box-shadow: inset 3px 0 currentColor; }
+@keyframes pv-power-screen { from { opacity: .32; } to { opacity: 1; } }
+
+.pv-town-dialog[data-room="school"] { --room-paper: #eae9de; --room-rule: #a2a396; --room-accent: #70482d; --photo-mat: #f9f6e9; }
+.pv-school-room { grid-template-columns: minmax(0, 1.35fr) minmax(160px, 1fr); }
+.pv-school-room section:first-child .pv-exhibit-photo { margin-top: 12px; }
+.pv-school-room section:first-child .pv-exhibit-photo > div { max-width: 320px; height: 104px; }
+.pv-trophy-case { background: #ddd5be; border: 4px double #827355; padding: 11px; align-self: start; }
+.pv-trophy-case button { display: grid; gap: 9px; justify-items: center; padding: 18px 5px; width: 100%; border: 1px solid #827355; color: #6c4a25; font-weight: 750; }
+.pv-trophy-case button[aria-expanded="true"] { background: #f2e6c6; }
+#pv-school-awards { padding-top: 11px; }
+#pv-school-awards .pv-exhibit-photo > div { height: 125px; }
+
+.pv-town-dialog[data-room="arcade"] { --room-paper: #242c34; --room-ink: #fff1d8; --room-rule: #89929a; --room-accent: #f8bb9a; --room-selected: #f3c1a5; --room-selected-text: #272831; --photo-mat: #171e24; }
+.pv-arcade-room { grid-template-columns: minmax(0, 1.5fr) minmax(165px, 1fr); }
+.pv-cabinet { align-self: start; min-width: 0; background: #171e26; border: 5px solid #66504d; padding: 9px; }
+.pv-cabinet-marquee { padding: 9px; color: #fff2d8; background: #8d413c; text-align: center; font: 750 clamp(15px, 2.9vw, 25px)/1.3 var(--mono); }
+.pv-cabinet-screen { display: grid; align-items: center; min-height: clamp(170px, 30dvh, 310px); box-shadow: inset 0 0 0 2px #4c5558; background: #131a1a; text-align: center; }
+.pv-cabinet-screen[data-powered="true"] { animation: pv-power-screen .31s ease-out both; }
+.pv-cabinet-title strong { display: block; font: 750 clamp(20px, 4vw, 37px)/1.25 var(--mono); color: var(--room-accent); }
+.pv-cabinet-title p { margin-top: 5px; }
+.pv-cabinet .pv-exhibit-actions { margin-bottom: 0; }
+.pv-esports { border-top: 4px solid #ad6353; padding-top: 9px; }
+.pv-esports li { border-bottom: 1px solid var(--room-rule); padding-block: 9px; }
+
+.pv-town-dialog[data-room="site"] { --room-paper: #e6e9e2; --room-ink: #1f3849; --room-rule: #869da7; --room-accent: #8f392c; --room-selected: #253e52; }
+.pv-site-room { display: grid; grid-template-columns: minmax(115px, .65fr) minmax(0, 2fr); gap: 12px; }
+.pv-construction-switch { display: grid; gap: 7px; align-content: start; }
+.pv-construction-switch button { padding: 9px 6px; border: 1px solid #5e7484; min-height: 42px; font-size: 13px; }
+.pv-construction-switch button[aria-pressed="true"] { background: var(--room-selected); color: #f6ecce; }
+.pv-work-notice, .pv-blueprint { padding: clamp(13px, 2.5vw, 25px); }
+.pv-work-notice { border-block: 6px solid #9c5137; background: #f3e9d2; }
+.pv-site-room .pv-room-intro { grid-column: 2; }
+.pv-blueprint { background: repeating-linear-gradient(90deg, #e4edeb19 0 1px, transparent 1px 19px), repeating-linear-gradient(0deg, #e4edeb19 0 1px, transparent 1px 19px), #25465c; color: #f7f0df; }
+.pv-blueprint ol { list-style: decimal; padding-left: 22px; line-height: 1.75; font-size: 14px; margin: 10px 0; }
+.pv-blueprint .pv-exhibit-link:hover { color: #ffcf91; }
+.pv-certificate-stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 7px 0; }
+.pv-certificate-stamps svg { color: #9f3e30; }
+
+@media (max-width: 640px) {
+  .pv-home-room, .pv-stands, .pv-shrine-room, .pv-garage-bays, .pv-lab-room, .pv-school-room, .pv-arcade-room { grid-template-columns: 1fr; }
+  .pv-home-furniture { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 7px; gap: 4px; }
+  .pv-home-furniture button { font-size: 11px; }
+  .pv-home-exhibit { align-items: start; gap: 10px; }
+  .pv-home-exhibit .pv-exhibit-photo > div { height: clamp(130px, 28dvh, 240px); }
+  .pv-shrine-story { display: flex; align-items: start; gap: 11px; }
+  .pv-shrine-story > div { margin: 0; }
+  .pv-shrine-story button { flex: none; width: 60px; }
+  .pv-lab-sheet { padding: 0; border-left: 0; }
+  .pv-site-room { grid-template-columns: 1fr; }
+  .pv-construction-switch { grid-template-columns: 1fr 1fr; }
+  .pv-site-room .pv-room-intro { grid-column: 1; }
+}
